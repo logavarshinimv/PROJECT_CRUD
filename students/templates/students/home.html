@@ -1,0 +1,56 @@
+{% extends "students/base.html" %}
+
+{% block title %}Student Records{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3 mb-4">
+  <div>
+    <h1 class="h2 mb-1">Student Records</h1>
+    <p class="text-secondary mb-0">View and manage your students.</p>
+  </div>
+  <a class="btn btn-primary" href="{% url 'students:add' %}">Add Student</a>
+</div>
+
+<div class="card border-0 shadow-sm">
+  <div class="card-body p-0">
+    {% if students %}
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+          <thead class="table-light">
+            <tr>
+              <th scope="col" class="ps-3">#</th>
+              <th scope="col">Name</th>
+              <th scope="col">Email</th>
+              <th scope="col" class="text-end pe-3">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for student in students %}
+              <tr>
+                <th scope="row" class="ps-3">{{ forloop.counter }}</th>
+                <td>{{ student.name }}</td>
+                <td><a href="mailto:{{ student.email }}" class="link-secondary">{{ student.email }}</a></td>
+                <td class="text-end pe-3">
+                  <div class="d-inline-flex gap-2">
+                    <a class="btn btn-sm btn-outline-primary" href="{% url 'students:update' student.pk %}">Edit</a>
+                    <form method="post" action="{% url 'students:delete' student.pk %}" onsubmit="return confirm('Delete {{ student.name|escapejs }}?');">
+                      {% csrf_token %}
+                      <button class="btn btn-sm btn-outline-danger" type="submit">Delete</button>
+                    </form>
+                  </div>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <div class="text-center px-3 py-5">
+        <h2 class="h5">No students yet</h2>
+        <p class="text-secondary">Add your first student to get started.</p>
+        <a class="btn btn-primary" href="{% url 'students:add' %}">Add Student</a>
+      </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
