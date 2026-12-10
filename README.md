@@ -1,139 +1,51 @@
-# Student CRUD Application
+Project : CRUD Application Development using Bootstrap & Django
+Date :10-12-2026
+AIM
+To develop a Django-based CRUD web application using Bootstrap to perform Create, Read, Update, and Delete operations on student records.
 
-A beginner-friendly Django application for creating, viewing, editing, and deleting student records. It uses Bootstrap 5 for the interface and SQLite for the database.
+ALGORITHM:
+Create a Django project and application.
+Define the Student model with required fields such as Name and Email.
+Configure the SQLite database and run migrations.
+Configure URL routing for Home, Add, Update, and Delete operations.
+Create the Home view to retrieve and display student records.
+Create the Add view to insert new student records into the database.
+Create the Update view to modify existing student records.
+Create the Delete view to remove student records from the database.
+Design the web pages using Bootstrap with forms, tables, and responsive buttons.
+Run the Django server and test all CRUD operations through the web browser.
+PROGRAM:
+#!/usr/bin/env python
+"""Django's command-line utility for administrative tasks."""
 
-## Requirements
+import os
+import sys
 
-- macOS with Python 3 installed
-- Visual Studio Code (optional, but recommended)
-- Internet access when installing Django and loading the Bootstrap CDN
 
-## 1. Check Python and pip
+def main():
+    """Run administrative tasks."""
+    os.environ.setdefault("DJANGO_SETTINGS_MODULE", "crudproject.settings")
+    try:
+        from django.core.management import execute_from_command_line
+    except ImportError as exc:
+        raise ImportError(
+            "Couldn't import Django. Is it installed and available on your "
+            "PYTHONPATH environment variable? Did you forget to activate a "
+            "virtual environment?"
+        ) from exc
+    execute_from_command_line(sys.argv)
 
-In Terminal, check that Python and pip are available:
 
-```bash
-python3 --version
-python3 -m pip --version
-```
+if __name__ == "__main__":
+    main()
 
-This project was set up with Python 3.14.8 and pip 26.2.1.
 
-## 2. Open the project
 
-Open Terminal and move into the project folder:
+OUTPUT:
+<img width="690" height="439" alt="Screenshot 2026-12-10 at 11 05 53 AM" src="https://github.com/user-attachments/assets/3e3759fe-4bb8-40f2-a3fb-13308e667f9c" />
+<img width="684" height="441" alt="Screenshot 2026-12-10 at 11 15 36 AM" src="https://github.com/user-attachments/assets/e0036f13-b483-41f7-b212-0859c58c8c6e" />
 
-```bash
-cd PROJECT_CRUD
-```
 
-To open this folder in VS Code, run:
 
-```bash
-code .
-```
-
-If Terminal says `code: command not found`, open VS Code, choose **File → Open Folder...**, and select the `PROJECT_CRUD` folder.
-
-## 3. Create and activate a virtual environment
-
-Run these commands from the project folder:
-
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-```
-
-The virtual environment keeps this project's Python packages separate. After activation, your Terminal prompt normally starts with `(.venv)`.
-
-## 4. Install Django
-
-```bash
-python -m pip install --upgrade pip
-python -m pip install -r requirements.txt
-```
-
-`requirements.txt` records the Django dependency so it can be installed again on another computer.
-
-## 5. Create the database tables
-
-```bash
-python manage.py makemigrations students
-python manage.py migrate
-```
-
-`makemigrations` creates a migration describing the `Student` model. `migrate` applies migrations and creates the SQLite database file (`db.sqlite3`) and its tables.
-
-## 6. Check and test the project
-
-```bash
-python manage.py check
-python manage.py test
-```
-
-The tests exercise listing, creating, updating, and deleting student records.
-
-## 7. Start the development server
-
-```bash
-python manage.py runserver
-```
-
-Open **http://127.0.0.1:8000/** in your browser. To stop the server, return to Terminal and press **Control-C**.
-
-## 8. Try the CRUD operations
-
-1. **Create:** Select **Add Student**, enter a name and a valid email address, then select **Save Student**.
-2. **Read:** The home page displays saved students in the records table.
-3. **Update:** Select **Edit**, change the student's details, then select **Save Changes**.
-4. **Delete:** Select **Delete** and confirm the browser prompt. Deletion uses a POST form with Django's CSRF protection.
-
-The records are stored in the local `db.sqlite3` file and remain available after restarting the server.
-
-## Project structure
-
-```text
-PROJECT_CRUD/
-├── manage.py
-├── requirements.txt
-├── db.sqlite3                 # Created by migrate; ignored by Git
-├── crudproject/
-│   ├── __init__.py            # Marks this folder as a Python package
-│   ├── settings.py            # Installed apps, templates, and SQLite settings
-│   ├── urls.py                # Project routes, including the students app
-│   ├── asgi.py                # ASGI server entry point
-│   └── wsgi.py                # WSGI server entry point
-└── students/
-    ├── __init__.py            # Marks this folder as a Python package
-    ├── admin.py               # Student registration in Django admin
-    ├── apps.py                # Application configuration
-    ├── forms.py               # Validated name and email form
-    ├── models.py              # Student database model
-    ├── tests.py               # CRUD behavior tests
-    ├── urls.py                # Home, add, update, and delete routes
-    ├── views.py               # CRUD request handling
-    ├── migrations/            # Database change history, including 0001_initial.py
-    └── templates/students/
-        ├── base.html          # Shared Bootstrap layout
-        ├── home.html          # Student table and actions
-        ├── add.html           # New student form
-        └── update.html        # Edit student form
-```
-
-## Common commands
-
-Activate the environment again in a new Terminal window:
-
-```bash
-cd PROJECT_CRUD
-source .venv/bin/activate
-```
-
-If you change `students/models.py`, create and apply a migration:
-
-```bash
-python manage.py makemigrations students
-python manage.py migrate
-```
-
-If you see an error, copy the complete Terminal traceback and inspect it before changing files; the final lines usually identify the cause.
+RESULT
+A Django-based CRUD web application was successfully developed using Bootstrap to perform Create, Read, Update, and Delete operations on student records with SQLite as the backend database.
